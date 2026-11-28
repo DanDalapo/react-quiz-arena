@@ -10,11 +10,27 @@ function optionClass(i, answer, correct) {
 
 function Question({ question, answer, isLast, dispatch }) {
   const nextRef = useRef(null)
- 
+
   useEffect(() => {
-    if (answer !== null) nextRef.current.focus()
+    if (answer !== null) nextRef.current?.focus()
   }, [answer])
- 
+
+  useEffect(() => {
+    function handleKeyDown(e) {
+      if (answer !== null) return
+      if (!['1', '2', '3', '4'].includes(e.key)) return
+
+      const idx = Number(e.key) - 1
+      if (idx >= 0 && idx < question.options.length) {
+        e.preventDefault()
+        dispatch({ type: 'answer', option: idx })
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [answer, question.options.length, dispatch])
+
   let nextLabel = 'Next'
   if (isLast) nextLabel = 'Finish'
 
@@ -30,14 +46,13 @@ function Question({ question, answer, isLast, dispatch }) {
             key={option}
             type="button"
             disabled={answer !== null}
-            onClick={() => {
-              dispatch({ type: 'answer', option: i })
-              nextRef.current.focus()
-            }}            className={
-               'rounded-lg border-2 px-4 py-3 text-left ' +
-               optionClass(i, answer, question.answer)
+            onClick={() => dispatch({ type: 'answer', option: i })}
+            className={
+              'rounded-lg border-2 px-4 py-3 text-left ' +
+              optionClass(i, answer, question.answer)
             }
           >
+            <span className="mr-2 font-semibold text-stone-400">{i + 1}.</span>
             {option}
           </button>
         ))}

@@ -7,13 +7,13 @@ GitHub username:
 Write each answer BEFORE you run the code. Do not change an answer after you run it:
 a wrong prediction with a correct explanation of what really happened still earns 1 point.
 
-P1: C
-P2: D
-P3: D
+P1: B
+P2: B
+P3: C
 P4: A
 P5: B
 P6: B
-P7: A
+P7: B
 P8: B
 P9: A
 P10: B
