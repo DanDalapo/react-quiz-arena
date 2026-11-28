@@ -7,16 +7,16 @@ GitHub username:
 Write each answer BEFORE you run the code. Do not change an answer after you run it:
 a wrong prediction with a correct explanation of what really happened still earns 1 point.
 
-P1: B
-P2: B
-P3: C
-P4: A
-P5: B
-P6: B
-P7: B
-P8: B
-P9: A
-P10: B
+P1: B, because on the names column within the Network tab, there is only 2 appearances of the "question.json"
+P2: B, because of the wrong callout for the "questions.json" which results to "Could not load the questions"
+P3: C, because of the spelling mistake, the trace back for the dispatch() could not trigger.
+P4: A, because of the file "Questions.jsx" which shows the correct answers when the user clicks one of the 4 options and shows red on the selected option if wrong and the rest of the options will be faded out.
+P5: B, because of the focus() which triggers the Uncaught TypeError which cannot read the properties of the chosen null during the onClick() event
+P6: B, because <Timer> only shows while status is 'active', so it disregards on the finish screen and React runs the effect's cleanup
+P7: B, because it sets the interval to a faster tick resulting to a countdown of 2 seconds in every 1 second.
+P8: B, because each useLocalStorage runs its own useState, so the two components have separate states
+P9: C, because each of the letter of "Ana" being pressed,it re-renders the Leaderboard, and Strict Mode renders twice in development, so 3 × 2 = 6
+P10: B, because the page goes blank and the console says it cannot read difficulty of null, moving <Header> outside <SettingsContext> makes useContext(SettingsContext) return null, so destructuring { difficulty } throws a TypeError and blanks the page.
 
 ## Part C · Bug hunt
 For each bug: what you saw, why it happened, and how you fixed it.
