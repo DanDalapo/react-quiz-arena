@@ -13,7 +13,7 @@ import PlayerCard from './bughunt/PlayerCard.jsx'
 
 function App() {
   const [state, dispatch] = useReducer(quizReducer, initialState)
-  const { questions, status, index, answer, points, secondsLeft } = state
+  const {questions, status, index, answer, points, secondsLeft, lifelineUsed, hiddenOptions, } = state
   const [scores, setScores] = useLocalStorage('leaderboard', [])
   const [difficulty, setDifficulty] = useLocalStorage('difficulty', 'normal')
 
@@ -73,6 +73,8 @@ function App() {
                 question={questions[index]}
                 answer={answer}
                 isLast={index === questions.length - 1}
+                lifelineUsed={lifelineUsed}
+                hiddenOptions={hiddenOptions}
                 dispatch={dispatch}
               />
             </>
