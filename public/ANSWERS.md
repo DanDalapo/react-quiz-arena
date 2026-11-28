@@ -1,7 +1,7 @@
 # React Quiz Arena: Answers
 
-Name:
-GitHub username:
+Name: Dan Erik F. Dalapo
+GitHub username: DanDalapo
 
 ## Part B · Predict, then run
 Write each answer BEFORE you run the code. Do not change an answer after you run it:
